@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JobFinder - Ish qidirish platformasi</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="container nav">
+            <h2 class="logo">Job<span>Finder</span></h2>
+
+            <nav>
+                <a href="#home">Bosh sahifa</a>
+                <a href="#jobs">Vakansiyalar</a>
+                <a href="#about">Biz haqimizda</a>
+            </nav>
+
+            <button class="post-btn" onclick="showEmployer()">
+                Ish joyi qo'shish
+            </button>
+        </div>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>O'zingizga mos <span>ishni toping!</span></h1>
+            <p>Eng yaxshi vakansiyalar bir joyda. Orzuingizdagi ishni bugun toping.</p>
+
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Kasb yoki lavozimni kiriting...">
+
+                <select id="cityFilter">
+                    <option value="">Barcha shaharlar</option>
+                    <option value="Toshkent">Toshkent</option>
+                    <option value="Andijon">Andijon</option>
+                    <option value="Farg'ona">Farg'ona</option>
+                    <option value="Namangan">Namangan</option>
+                    <option value="Samarqand">Samarqand</option>
+                </select>
+
+                <button onclick="searchJobs()">Qidirish</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="stats container">
+        <div>
+            <h2 id="jobCount">0</h2>
+            <p>Vakansiyalar</p>
+        </div>
+        <div>
+            <h2>120+</h2>
+            <p>Kompaniyalar</p>
+        </div>
+        <div>
+            <h2>500+</h2>
+            <p>Ish izlovchilar</p>
+        </div>
+    </section>
+
+    <section class="jobs-section container" id="jobs">
+
+        <div class="section-heading">
+            <div>
+                <h2>So'nggi vakansiyalar</h2>
+                <p>O'zingizga mos ishni tanlang</p>
+            </div>
+
+            <select id="categoryFilter" onchange="searchJobs()">
+                <option value="">Barcha sohalar</option>
+                <option value="IT">IT</option>
+                <option value="Marketing">Marketing</option>
+                <option value="Logistika">Logistika</option>
+                <option value="Ta'lim">Ta'lim</option>
+                <option value="Dizayn">Dizayn</option>
+            </select>
+        </div>
+
+        <div class="job-list" id="jobList"></div>
+
+    </section>
+
+    <section class="about container" id="about">
+        <h2>Nega JobFinder?</h2>
+        <p>
+            JobFinder — ish izlovchilar va ish beruvchilarni
+            birlashtiruvchi zamonaviy platforma.
+        </p>
+    </section>
+
+    <footer>
+        <h2>JobFinder</h2>
+        <p>© 2026 JobFinder. Barcha huquqlar himoyalangan.</p>
+    </footer>
+
+    <div class="modal" id="jobModal">
+        <div class="modal-content">
+            <button class="close" onclick="closeModal()">×</button>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
